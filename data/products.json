@@ -1,0 +1,78 @@
+{
+  "updatedAt": "2026-12-25",
+  "openDate": "2026-12-26",
+  "products": [
+    {
+      "id": "winter-carbon-mat",
+      "title": "국내 제조 카본매트",
+      "category": "생활·겨울",
+      "priceTier": "고단가",
+      "origin": "국내 제조 (확인 예정)",
+      "pros": "겨울 침실용으로 KC 인증과 원산지(국내 제조)를 직접 확인한 뒤 소개할 고단가 상품 자리예요.",
+      "con": "고단가 아이템이라 실제 판매가와 설치 조건을 오픈 전에 한 번 더 확인해야 해요.",
+      "verifiedAt": "",
+      "url": "",
+      "badge": "준비 중"
+    },
+    {
+      "id": "toothpaste-fluoride-free",
+      "title": "무불소 치약",
+      "category": "생활·겨울",
+      "priceTier": "저단가",
+      "origin": "확인 예정",
+      "pros": "성분표에서 불소 무첨가 여부와 원산지를 확인한 뒤 소개할 데일리 치약 자리예요.",
+      "con": "저단가라 낱개로 사면 배송비가 붙어 오히려 손해일 수 있어요.",
+      "verifiedAt": "",
+      "url": "",
+      "badge": "준비 중"
+    },
+    {
+      "id": "hand-cream-daily",
+      "title": "데일리 핸드크림",
+      "category": "뷰티",
+      "priceTier": "저단가",
+      "origin": "확인 예정",
+      "pros": "끈적임 적고 시원한 플로럴 계열 향을 확인한 뒤 소개할 저단가 핸드크림 자리예요.",
+      "con": "향은 취향 차이가 커서 무향을 선호하면 패스해도 좋아요.",
+      "verifiedAt": "",
+      "url": "",
+      "badge": "준비 중"
+    },
+    {
+      "id": "it-accessory-genuine",
+      "title": "정품 인증 IT 주변기기",
+      "category": "IT·고단가",
+      "priceTier": "고단가",
+      "origin": "확인 예정",
+      "pros": "정품 인증과 AS 조건, 원산지를 확인한 뒤 소개할 고단가 IT 주변기기 자리예요.",
+      "con": "고단가라 가격 변동이 크고, 보증 조건을 꼭 확인해야 해요.",
+      "verifiedAt": "",
+      "url": "",
+      "badge": "준비 중"
+    },
+    {
+      "id": "sf-book-pick",
+      "title": "취향 SF 도서",
+      "category": "도서",
+      "priceTier": "저단가",
+      "origin": "확인 예정",
+      "pros": "시간루프·시뮬레이션·우주 SF처럼 취향에 맞는 도서를 한 권씩 골라 소개할 자리예요.",
+      "con": "절판이나 개정판에 따라 가격과 재고가 달라질 수 있어요.",
+      "verifiedAt": "",
+      "url": "",
+      "badge": "준비 중"
+    },
+    {
+      "id": "winter-warm-goods",
+      "title": "겨울철 보온 소품",
+      "category": "생활·겨울",
+      "priceTier": "저단가",
+      "origin": "확인 예정",
+      "pros": "부담 없는 가격으로 겨울철 집 안에 하나쯤 두기 좋은 보온 소품 자리예요.",
+      "con": "저단가 제품은 품질 편차가 있어 리뷰를 꼭 읽어야 해요.",
+      "verifiedAt": "",
+      "url": "",
+      "badge": "준비 중"
+    }
+  ]
+}
