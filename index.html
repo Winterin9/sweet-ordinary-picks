@@ -81,6 +81,11 @@
       color: var(--ink-soft);
       letter-spacing: -0.01em;
     }
+    .disclosure p + p { margin-top: 2px; }
+    @media (max-width: 480px) {
+      .disclosure { padding: 7px 12px; }
+      .disclosure p { font-size: 11px; line-height: 1.42; }
+    }
 
     .wrap {
       max-width: 1080px;
@@ -384,6 +389,18 @@
     .chip-tier[data-tier="고단가"] { color: var(--pink-ink); background: var(--pink-50); border-color: var(--pink-line); }
     .chip-tier[data-tier="저단가"] { color: var(--mint-ink); background: var(--mint-50); border-color: var(--mint-line); }
 
+    .chip-platform {
+      color: #c2491d;
+      background: #fff3ec;
+      border: 1px solid #f6d2bd;
+      font-weight: 800;
+    }
+    .chip-platform[data-platform="naver"] {
+      color: #0b8a46;
+      background: #e9f9ef;
+      border-color: #b8e8ca;
+    }
+
     .chip-badge {
       margin-left: auto;
       color: var(--cream-ink);
@@ -487,6 +504,10 @@
     }
     .cta:hover { filter: brightness(1.02); }
     .cta:active { transform: scale(.98); }
+    .cta.is-naver {
+      color: #12532f;
+      background: linear-gradient(135deg, #c9f1d9, #e4f9ec 58%, #f3fbf6);
+    }
     .cta-pending {
       color: #9a9099;
       background: #f4eff2;
@@ -512,6 +533,7 @@
       color: var(--sky-ink);
       word-break: break-all;
     }
+    .cta-url.is-naver { color: #0b8a46; }
 
     .empty {
       grid-column: 1 / -1;
@@ -588,6 +610,7 @@
 <body>
   <div class="disclosure" role="note" aria-label="제휴 고지">
     <p>이 페이지의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p>이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
   </div>
 
   <div class="wrap">
@@ -615,7 +638,7 @@
         <span class="curation-notice-icon" aria-hidden="true">🌼</span>
         <div>
           <strong>원산지·최저가 확인한 실속템만 모아 둬요</strong>
-          <p>쿠팡 파트너스 제휴 링크로 연결되며, 가격·재고는 쿠팡 상품 페이지 기준이라 수시로 변동될 수 있어요.</p>
+          <p>쿠팡 파트너스·네이버 쇼핑 커넥트 제휴 링크로 연결되며, 가격·재고는 각 상품 페이지 기준이라 수시로 변동될 수 있어요.</p>
         </div>
       </section>
 
@@ -643,9 +666,9 @@
   <footer class="footer">
     <div class="footer-inner">
       <p class="footer-brand">🌼 Sweet Ordinary Picks</p>
-      <p class="footer-note">가격·재고는 쿠팡 상품 페이지 기준이며 변동될 수 있습니다.</p>
+      <p class="footer-note">가격·재고는 쿠팡·네이버 상품 페이지 기준이며 변동될 수 있습니다.</p>
       <p class="footer-meta">최종 업데이트 <time id="updatedAt" datetime="2026-12-31">2026.12.31</time></p>
-      <p class="footer-disclosure">이 페이지의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <p class="footer-disclosure">이 페이지의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
       <p class="footer-copy">© 달콤한 보통날</p>
     </div>
   </footer>
@@ -687,6 +710,22 @@
       function hasLink(product) {
         return /^https?:\/\//i.test(String(product && product.url || '').trim());
       }
+
+      function getPlatform(product) {
+        var declared = String(product && product.platform || '').toLowerCase();
+        if (declared === 'naver' || declared === 'coupang') return declared;
+        var url = String(product && product.url || '');
+        return /naver\.me|naver\.com/i.test(url) ? 'naver' : 'coupang';
+      }
+
+      var PLATFORM_LABEL = {
+        coupang: '쿠팡 파트너스',
+        naver: '네이버 쇼핑 커넥트'
+      };
+      var PLATFORM_CTA = {
+        coupang: '쿠팡에서 보기 ↗',
+        naver: '네이버에서 보기 ↗'
+      };
 
       /*
        * ?from= 유입 파라미터 (예: ?from=x)
@@ -763,8 +802,13 @@
 
       function buildCard(product) {
         var card = el('article', 'card');
+        var platform = getPlatform(product);
+        card.dataset.platform = platform;
 
         var chips = el('div', 'card-chips');
+        var platformChip = buildChip('chip-platform', PLATFORM_LABEL[platform]);
+        platformChip.dataset.platform = platform;
+        chips.appendChild(platformChip);
         var catChip = buildChip('chip-cat', product.category || '기타');
         catChip.dataset.cat = product.category || '';
         chips.appendChild(catChip);
@@ -804,7 +848,7 @@
         origin.appendChild(el('dd', '', product.origin || '확인 예정'));
         var price = el('div');
         price.appendChild(el('dt', '', '확인 가격'));
-        price.appendChild(el('dd', '', product.price || '쿠팡 페이지 확인'));
+        price.appendChild(el('dd', '', product.price || '상품 페이지 확인'));
         var verified = el('div');
         verified.appendChild(el('dt', '', '최종 확인일'));
         verified.appendChild(el('dd', '', product.verifiedAt ? formatDate(product.verifiedAt) : '확인 전'));
@@ -816,12 +860,13 @@
         var ctaWrap = el('div', 'card-cta');
         var url = String(product.url || '').trim();
         if (/^https?:\/\//i.test(url)) {
-          var link = el('a', 'cta', '쿠팡에서 보기 ↗');
+          var link = el('a', 'cta' + (platform === 'naver' ? ' is-naver' : ''), PLATFORM_CTA[platform]);
           link.href = url;
           link.target = '_blank';
           link.rel = 'nofollow sponsored noopener';
           ctaWrap.appendChild(link);
-          ctaWrap.appendChild(el('p', 'cta-url', url.replace(/^https?:\/\//i, '')));
+          var urlLine = el('p', 'cta-url' + (platform === 'naver' ? ' is-naver' : ''), url.replace(/^https?:\/\//i, ''));
+          ctaWrap.appendChild(urlLine);
         } else {
           var pending = el('button', 'cta cta-pending', '🛒 링크 준비 중');
           pending.type = 'button';
