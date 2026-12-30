@@ -89,11 +89,11 @@
     }
 
     /* 헤더 */
-    .hero { padding: 22px 0 10px; }
+    .hero { padding: 12px 0 4px; }
     .hero-card {
       position: relative;
       overflow: hidden;
-      padding: 26px 22px 22px;
+      padding: 18px 16px 14px;
       background: linear-gradient(135deg, #ffffff 0%, var(--pink-50) 45%, var(--mint-50) 100%);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
@@ -125,8 +125,8 @@
     }
     .hero-kicker {
       position: relative;
-      margin: 0 0 6px;
-      font-size: 13px;
+      margin: 0 0 2px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--pink-ink);
       letter-spacing: 0.02em;
@@ -134,32 +134,38 @@
     .hero h1 {
       position: relative;
       margin: 0;
-      font-size: clamp(30px, 8.4vw, 46px);
+      font-size: clamp(22px, 5.8vw, 40px);
       font-weight: 800;
-      line-height: 1.12;
+      line-height: 1.1;
       letter-spacing: -0.03em;
       color: #2c2630;
     }
     .hero-sub {
       position: relative;
-      margin: 10px 0 0;
-      font-size: clamp(15px, 4vw, 18px);
+      margin: 4px 0 0;
+      font-size: clamp(13px, 3.4vw, 17px);
       font-weight: 600;
       color: var(--ink-soft);
     }
     .hero-tags {
       position: relative;
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 16px 0 0;
-      padding: 0;
+      flex-wrap: nowrap;
+      gap: 6px;
+      margin: 10px 0 0;
+      padding: 0 0 2px;
+      overflow-x: auto;
       list-style: none;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
+    .hero-tags::-webkit-scrollbar { display: none; }
     .hero-tags li {
-      padding: 6px 12px;
-      font-size: 13px;
+      flex: 0 0 auto;
+      padding: 4px 10px;
+      font-size: 12px;
       font-weight: 600;
+      white-space: nowrap;
       color: var(--ink-soft);
       background: rgba(255, 255, 255, .85);
       border: 1px solid var(--line);
@@ -171,34 +177,33 @@
       border-color: var(--pink-line);
     }
 
-    /* 오픈 안내 */
-    .open-notice {
+    /* 큐레이션 안내 */
+    .curation-notice {
       display: flex;
-      gap: 12px;
+      gap: 9px;
       align-items: flex-start;
-      margin: 14px 0 0;
-      padding: 14px 16px;
+      margin: 8px 0 0;
+      padding: 10px 12px;
       color: #6f5322;
       background: var(--cream-50);
       border: 1px solid var(--cream-line);
-      border-radius: var(--radius-md);
+      border-radius: 14px;
     }
-    .open-notice[hidden] { display: none; }
-    .open-notice-icon {
+    .curation-notice-icon {
       flex: 0 0 auto;
-      font-size: 20px;
-      line-height: 1.4;
+      font-size: 16px;
+      line-height: 1.45;
     }
-    .open-notice strong {
+    .curation-notice strong {
       display: block;
-      font-size: 14.5px;
+      font-size: 13.5px;
       font-weight: 800;
       color: #6b4f1d;
     }
-    .open-notice p {
-      margin: 2px 0 0;
-      font-size: 13px;
-      line-height: 1.55;
+    .curation-notice p {
+      margin: 1px 0 0;
+      font-size: 12px;
+      line-height: 1.45;
       color: #7c6334;
     }
 
@@ -206,8 +211,8 @@
     .controls {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin: 18px 0 14px;
+      gap: 8px;
+      margin: 10px 0 8px;
     }
     .search-box {
       position: relative;
@@ -224,9 +229,9 @@
     }
     .search-box input {
       width: 100%;
-      padding: 14px 46px 14px 44px;
+      padding: 11px 46px 11px 42px;
       font: inherit;
-      font-size: 15px;
+      font-size: 14px;
       color: var(--ink);
       background: #ffffff;
       border: 1px solid var(--line);
@@ -270,9 +275,9 @@
     .tabs::-webkit-scrollbar { display: none; }
     .tab {
       flex: 0 0 auto;
-      padding: 9px 15px;
+      padding: 7px 12px;
       font: inherit;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--ink-soft);
       white-space: nowrap;
@@ -298,9 +303,9 @@
     .tab:active { transform: scale(.97); }
 
     .result-count {
-      margin: 0 0 10px;
+      margin: 0 0 6px;
       padding: 0 2px;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted);
     }
 
@@ -308,7 +313,7 @@
     .grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 14px;
       padding-bottom: 8px;
     }
     @media (min-width: 560px) {
@@ -331,8 +336,8 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      padding: 18px 18px 16px;
+      gap: 9px;
+      padding: 14px 14px 13px;
       background: #ffffff;
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
@@ -393,9 +398,9 @@
 
     .card-title {
       margin: 0;
-      font-size: 18.5px;
+      font-size: 16.5px;
       font-weight: 800;
-      line-height: 1.35;
+      line-height: 1.32;
       letter-spacing: -0.02em;
       color: #2c2630;
       overflow-wrap: anywhere;
@@ -404,19 +409,19 @@
     .reasons {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
     .reason {
       margin: 0;
-      padding: 10px 12px;
-      font-size: 13.5px;
-      line-height: 1.55;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
       border-radius: var(--radius-sm);
     }
     .reason-label {
       display: block;
-      margin-bottom: 2px;
-      font-size: 11.5px;
+      margin-bottom: 1px;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.01em;
     }
@@ -432,22 +437,22 @@
 
     .meta {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin: 2px 0 0;
-      padding-top: 12px;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 6px;
+      margin: 0;
+      padding-top: 9px;
       border-top: 1px dashed var(--line);
     }
     .meta div { min-width: 0; }
     .meta dt {
       margin: 0;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--muted);
     }
     .meta dd {
       margin: 1px 0 0;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--ink-soft);
       overflow-wrap: anywhere;
@@ -456,7 +461,7 @@
     .card-cta {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
       margin-top: auto;
     }
     .cta {
@@ -465,9 +470,9 @@
       justify-content: center;
       gap: 6px;
       width: 100%;
-      padding: 12px 14px;
+      padding: 10px 12px;
       font: inherit;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
       letter-spacing: -0.01em;
       text-align: center;
@@ -496,6 +501,16 @@
       font-weight: 600;
       text-align: center;
       color: var(--muted);
+    }
+    .cta-url {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.35;
+      text-align: center;
+      color: var(--sky-ink);
+      word-break: break-all;
     }
 
     .empty {
@@ -582,11 +597,11 @@
         <h1>Sweet Ordinary Picks</h1>
         <p class="hero-sub">달콤한 보통날이 직접 골라 둔 실속템 모음</p>
         <ul class="hero-tags" aria-label="카테고리 안내">
+          <li class="is-open">🌼 큐레이션 운영 중</li>
           <li>🧺 생활·겨울</li>
           <li>🧴 뷰티</li>
           <li>💻 IT·고단가</li>
           <li>📚 도서</li>
-          <li class="is-open" id="heroOpen">🗓️ 12/26(토) 오픈 예정</li>
         </ul>
       </div>
     </header>
@@ -596,11 +611,11 @@
         <p class="noscript-note">이 페이지는 상품 목록을 불러오기 위해 JavaScript를 사용합니다. 브라우저 설정에서 JavaScript를 허용해 주세요.</p>
       </noscript>
 
-      <section class="open-notice" id="openNotice" aria-label="오픈 안내">
-        <span class="open-notice-icon" aria-hidden="true">🗓️</span>
+      <section class="curation-notice" id="curationNotice" aria-label="큐레이션 안내">
+        <span class="curation-notice-icon" aria-hidden="true">🌼</span>
         <div>
-          <strong id="openNoticeTitle">12/26(토) 오픈 준비 중이에요</strong>
-          <p>지금 보이는 카드는 카테고리별 자리 안내예요. 실제 상품 링크와 원산지·최저가 확인 정보는 오픈 당일에 채워집니다.</p>
+          <strong>원산지·최저가 확인한 실속템만 모아 둬요</strong>
+          <p>쿠팡 파트너스 제휴 링크로 연결되며, 가격·재고는 쿠팡 상품 페이지 기준이라 수시로 변동될 수 있어요.</p>
         </div>
       </section>
 
@@ -629,7 +644,7 @@
     <div class="footer-inner">
       <p class="footer-brand">🌼 Sweet Ordinary Picks</p>
       <p class="footer-note">가격·재고는 쿠팡 상품 페이지 기준이며 변동될 수 있습니다.</p>
-      <p class="footer-meta">최종 업데이트 <time id="updatedAt" datetime="2026-12-25">2026.12.25</time></p>
+      <p class="footer-meta">최종 업데이트 <time id="updatedAt" datetime="2026-12-31">2026.12.31</time></p>
       <p class="footer-disclosure">이 페이지의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       <p class="footer-copy">© 달콤한 보통날</p>
     </div>
@@ -642,7 +657,6 @@
       var STATE = {
         products: [],
         updatedAt: '',
-        openDate: '',
         category: '전체',
         query: ''
       };
@@ -664,14 +678,6 @@
         var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
         if (!m) return String(iso || '');
         return m[1] + '.' + m[2] + '.' + m[3];
-      }
-
-      function shortDateWithWeekday(iso) {
-        var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
-        if (!m) return '';
-        var date = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
-        var days = ['일', '월', '화', '수', '목', '금', '토'];
-        return Number(m[2]) + '/' + Number(m[3]) + '(' + days[date.getUTCDay()] + ')';
       }
 
       function normalize(value) {
@@ -717,8 +723,8 @@
         var haystack = normalize([
           product.title,
           product.category,
-          product.priceTier,
           product.origin,
+          product.price,
           product.pros,
           product.con,
           product.badge
@@ -796,10 +802,14 @@
         var origin = el('div');
         origin.appendChild(el('dt', '', '원산지'));
         origin.appendChild(el('dd', '', product.origin || '확인 예정'));
+        var price = el('div');
+        price.appendChild(el('dt', '', '확인 가격'));
+        price.appendChild(el('dd', '', product.price || '쿠팡 페이지 확인'));
         var verified = el('div');
         verified.appendChild(el('dt', '', '최종 확인일'));
         verified.appendChild(el('dd', '', product.verifiedAt ? formatDate(product.verifiedAt) : '확인 전'));
         meta.appendChild(origin);
+        meta.appendChild(price);
         meta.appendChild(verified);
         card.appendChild(meta);
 
@@ -811,15 +821,13 @@
           link.target = '_blank';
           link.rel = 'nofollow sponsored noopener';
           ctaWrap.appendChild(link);
+          ctaWrap.appendChild(el('p', 'cta-url', url.replace(/^https?:\/\//i, '')));
         } else {
-          var pending = el('button', 'cta cta-pending', '🕘 오픈 준비 중');
+          var pending = el('button', 'cta cta-pending', '🛒 링크 준비 중');
           pending.type = 'button';
           pending.disabled = true;
           ctaWrap.appendChild(pending);
-          var openLabel = shortDateWithWeekday(STATE.openDate);
-          if (openLabel) {
-            ctaWrap.appendChild(el('p', 'cta-note', openLabel + ' 오픈 예정'));
-          }
+          ctaWrap.appendChild(el('p', 'cta-note', '제휴 링크를 확인한 뒤 순차 업데이트됩니다.'));
         }
         card.appendChild(ctaWrap);
 
@@ -921,22 +929,12 @@
           .then(function (data) {
             STATE.products = Array.isArray(data && data.products) ? data.products : [];
             STATE.updatedAt = data && data.updatedAt ? String(data.updatedAt) : '';
-            STATE.openDate = data && data.openDate ? String(data.openDate) : '';
 
             if (STATE.updatedAt) {
               var time = $('#updatedAt');
               time.textContent = formatDate(STATE.updatedAt);
               time.setAttribute('datetime', STATE.updatedAt);
             }
-
-            var openLabel = shortDateWithWeekday(STATE.openDate);
-            if (openLabel) {
-              $('#heroOpen').textContent = '🗓️ ' + openLabel + ' 오픈 예정';
-              $('#openNoticeTitle').textContent = openLabel + ' 오픈 준비 중이에요';
-            }
-
-            var pendingCount = STATE.products.filter(function (p) { return !hasLink(p); }).length;
-            $('#openNotice').hidden = pendingCount === 0;
 
             renderTabs();
             renderGrid();
